@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WasteWise Pedro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div id="school-logo"></div> <!-- School logo in the background -->
+  <div class="container">
+    <!-- Navigation Bar -->
+<header class="navbar">
+  <div class="logo-container">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="WasteWise Pedro Logo" class="header-logo"> <!-- Add your logo here -->
+    <span class="logo-text">WasteWise Pedro (Precise Environmental Disposal and Resource Organization)</span> <!-- WasteWise Pedro text -->
+  </div>
+  <button id="logoutBtn" class="cta-btn" style="display: none;">Log Out</button>
+</header>
+
+
+<!-- Login/Registration Screen -->
+<div id="qrCodeFormContainer" class="screen">
+  <div class="login-registration-layout">
+
+        <img src="{{ url_for('static', filename='images/school_logo.png') }}" alt="School Logo" class="school-logo qr-logo">
+
+    <!-- Left section: How to Use -->
+    <div id="howToUse" class="left-section">
+      <h2>How to Use</h2>
+      <div class="how-to-use-container">
+      <ol>
+        <li>Scan your RFID or enter your LRN.</li>
+        <li>Register if you are new, or log in if you have registered before.</li>
+        <li>After logging in, click scan waste and show the barcode/qr code of the waste to the scanner.</li>
+        <li>Enter the amount of the waste.</li>
+        <li>After filling in the required questions, click log waste, it will open the trash can and automatically sort the waste type.</li>
+        <li>You can redeem specific school supplies if you hit the required amount of credit points for the item. Make sure that there is a person that will give you the item or it will reduce you credit points without handling you the item.</li> 
+        <li>If you are done, you can click log out (it will automatically logout after 10 seconds of inactivity).</li>
+      </ol>
+      </div class>
+    </div>
+
+    <!-- Center section: QR form and registration -->
+
+      <div class="qr-form">
+        <h2>Scan your RFID</h2>
+        <button id="scanQRBtn">Scan QR Code</button>  
+        <p>OR</p>
+        <div id="registrationFormContainer">
+          <h2>Register</h2>
+          <form id="registrationForm1">
+            <label for="registerLrnInput">Enter LRN:</label>
+            <input type="text" id="registerLrnInput" placeholder="Enter your LRN here" required />
+          </form>
+          <form id="registrationForm2">
+            <label for="registerNameInput">Enter Name:</label>
+            <input type="text" id="registerNameInput" placeholder="Enter your name here" required />
+          </form>
+          <form id="padding">
+            <label for="registerNameInput">-</label>
+          </form>
+          <form id="1">
+            <button type="button" id="registerBtn">Register</button>
+          </form>
+        </div>
+      </div>
+
+    <!-- Right section: Leaderboard -->
+    <div id="leaderboard" class="right-section">
+      <h2>Leaderboard</h2>
+      <div class="leaderboard-container">
+         <table id="leaderboardTable">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Credit Points</th>
+              </tr>
+             </thead>
+             <tbody>
+          <!-- Leaderboard rows will be populated here -->
+             </tbody>
+           </table>
+         </div>
+       </div>
+     </div>
+   </div>
+
+  <!-- FAQ Section -->
+<div id="faqSection">
+  <div class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What is the purpose of WasteWise Pedro?</h3>
+      <p>WasteWise Pedro helps manage waste efficiently and rewards students for recycling efforts.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What if I don't have an RFID?</h3>
+      <p>Go to google and search for "Bulk QR Code Generator" and go to the first site that appeared and enter you LRN number and then scroll down and press the button "Generate 1 Code". It will give you a 	QR Code that you can register into the system.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I scan my waste?</h3>
+      <p>Simply click on the "Scan Waste" button and follow the instructions to log your waste.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How are credit points calculated?</h3>
+      <p>Credit points are based on the type of waste logged. Recyclable items give 0.1 points per item.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+    <!-- Main Interface -->
+    <div id="mainContent" class="screen" style="display: none;">
+      <div class="main-content">
+        <img src="{{ url_for('static', filename='images/school_logo.png') }}" alt="School Logo" class="school-logo main-interface-logo">
+        <h1>Welcome to WasteWise Pedro</h1>
+        <p id="mainStudentName">Name: </p>
+        <p id="mainCreditPoints">Credit Points: </p>
+        <div id="mainInterface">
+          <div class="flex-container">
+              <!-- Log Your Waste Section -->
+              <div id="logWasteSection">
+                <div class="waste-form">
+                  <h2>Log Your Waste</h2>
+                    <form id="wasteForm">
+                      <label for="scannedWasteType">Scanned Waste Type:</label>
+                      <input type="text" id="scannedWasteType" placeholder="Waiting for scan..." disabled />
+                      <button type="button" id="scanWasteBtn">Scan Waste</button>
+                      <button type="button" id="logWasteBtn">Log Waste</button>
+                    </form>
+                </div>
+              </div>
+      
+              <!-- Redeem Section -->
+              <div id="redeemSection" style="display: none;">
+                <div class="redeem-form">
+                  <h2>Redeem Items</h2>
+                  <div id="redeemContainer"></div>
+                  <select id="redeemSelect">
+                      <option value="">Select an item</option>
+                      <option value="Notebook">Notebook</option>
+                      <option value="Pen">Pen</option>
+                      <option value="Eraser">Eraser</option>
+                  </select>
+                  <button id="redeemBtn">Redeem</button>
+                  <p id="redeemMessage"></p>
+              </div>
+            </div>
+          </div>
+      </div>
+
+
+        <div id="ratesSection">
+          <h2>Waste Rates</h2>
+          <table class="rates-table">
+            <thead>
+              <tr>
+                <th>Waste Type</th>
+                <th>Points per Item</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Recyclable</td>
+                <td>0.1</td>
+              </tr>
+              <tr>
+                <td>Biodegradable</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Footer -->
+<footer>
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="WasteWise Pedro Logo" class="footer-logo">
+      <span>WasteWise Pedro</span>
+    </div>
+    <p>&copy; PVPMNHS 11-STEM (S.Y. 2024-2025). All rights reserved.</p>
+  </div>
+</footer>
+
+
+<!-- Info Modal -->
+<div id="aboutModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Some Examples of Waste Types</h2>
+    
+    <div class="waste-columns">
+      <!-- Recyclable Section -->
+      <div class="waste-column">
+        <h3>Recyclable</h3>
+        <div class="waste-item">
+          <img src="{{ url_for('static', filename='images/Waste Types/plastic_bottle.png') }}" alt="Plastic Bottles">
+          <p>Plastic Bottles</p>
+        </div>
+        <div class="waste-item">
+          <img src="{{ url_for('static', filename='images/Waste Types/tin_cans.png') }}" alt="Tin Cans">
+          <p>Tin Cans</p>
+        </div>
+      </div>
+
+      <!-- Biodegradable Section -->
+      <div class="waste-column">
+        <h3>Biodegradable</h3>
+        <div class="waste-item">
+          <img src="{{ url_for('static', filename='images/Waste Types/notebook.jpg') }}" alt="notebook">
+          <p>Notebooks</p>
+        </div>
+        <div class="waste-item">
+          <img src="{{ url_for('static', filename='images/Waste Types/carton.jpg') }}" alt="cartons">
+          <p>Cartons</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+    <!-- Info Button -->
+    <button class="info-btn">i</button>
+
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

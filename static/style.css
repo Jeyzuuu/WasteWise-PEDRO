@@ -1,0 +1,592 @@
+/* General Styling */
+/* Body Background for Logo */
+body {
+  position: relative;
+  background: none; /* Clear any existing background */
+}
+
+.school-logo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.1;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* QR Scan Screen Logo */
+.qr-logo {
+  width: 50%; /* Adjust size for QR screen */
+  height: 80%;
+  top: 45%; /* Adjust position */
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Main Interface Logo */
+.main-interface-logo {
+  width: 90%; /* Adjust size for main interface */
+  height: 90%;
+  top: 38%; /* Adjust position */
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Ensure other elements are on top */
+.container, .main-content, .navbar, .footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Waste Columns Styling */
+.waste-columns {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.waste-column {
+  width: 50%;
+  text-align: center;
+}
+
+.waste-item {
+  margin-bottom: 20px;
+}
+
+.waste-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.waste-item p {
+  margin-top: 10px;
+  font-size: 1em;
+  color: #333;
+}
+
+
+
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0px;
+  text-align: center;
+}
+
+/* Navbar Styling */
+.navbar {
+  background-color: #4CAF50;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: -20px;
+}
+
+.navbar .logo {
+  color: white;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+/* Main Content Styling */
+.main-content h1 {
+  font-size: 3em;
+  color: #4CAF50;
+  text-align: center;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.main-content p {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.cta-buttons {
+  margin-top: 30px;
+}
+
+.cta-btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+.cta-btn:hover {
+  background-color: #45a049;
+}
+
+/* QR Code Form Styling */
+#qrCodeFormContainer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.qr-form {
+  background-color: #fff;
+  padding: 20px;
+  width:30%;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  margin: 0 0;
+}
+
+.qr-form h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.qr-form button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.qr-form button:hover {
+  background-color: #45a049;
+}
+
+/* Waste Logging Form Styling */
+#wasteFormContainer {
+  margin-top: 30px;
+}
+
+.waste-form {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 95%;
+  margin: 0 auto;
+}
+
+.waste-form h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.waste-form input {
+  width: 96.5%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+
+.waste-form button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+
+.waste-form button:hover {
+  background-color: #45a049;
+}
+
+.redeem-form {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  height: 83%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 95%;
+  margin: 0 auto;
+}
+
+.redeem-form button {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.redeem-form button:hover {
+  background-color: #45a049;
+}
+
+.redeem-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* Rates Table Styling */
+.rates-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.rates-table th, .rates-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.rates-table th {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.rates-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+.rates-table td {
+  text-align: center;
+}
+
+/* Footer Styling */
+footer {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 0;
+  text-align: center;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-logo {
+  font-size: 1.5em;
+  margin-bottom: 0;
+  display: flex;
+  color: #fff;
+  align-items: center;
+}
+
+.footer-logo i {
+  margin-right: 8px;
+  font-size: 1.5em;
+  color: #fff;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
+.footer-links {
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Info Modal Styling */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.modal-content {
+  width: 90%;
+  height: 90%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 0;
+  position: relative;
+  left: 30px;
+  top: 15px;
+  text-align: justify;
+  overflow-y: auto;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+}
+
+.info-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 50%;
+  font-size: 1.5em;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.info-btn:hover {
+  background-color: #45a049;
+}
+
+/* Main Content Adjustments */
+#mainContent {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Hide logout button on QR Code screen */
+#qrCodeFormContainer #logoutBtn {
+  display: none;
+}
+
+/* Reposition logout button to top-right corner */
+#logoutBtn {
+  position: absolute; /* Positioned relative to its nearest positioned ancestor */
+  top: 10px; /* Adjust as needed */
+  right: 0px; /* Adjust as needed */
+  height: 70px;
+  background-color: #56c45b; /* Your background color */
+  color: white; /* Text color */
+  border: none;
+  padding: 10px 20px;
+  font-size: 1em;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#logoutBtn:hover {
+  background-color: #45a049; /* Hover color */
+}
+
+
+/* Show logout button on Main Interface */
+#mainContent #logoutBtn {
+  display: block;
+}
+
+/* Feedback Indicator */
+#loginFeedback {
+  color: red;
+  font-size: 1em;
+  margin-top: 20px;
+}
+
+
+/* Layout for the login/registration screen */
+.login-registration-layout {
+  display: flex;
+  justify-content: space-between;
+  padding: 0px;
+}
+
+.left-section, .center-section, .right-section {
+  width: 30%; /* Adjust width as needed */
+  margin: 5px;
+}
+
+.left-section {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 30%;
+  margin: 0 auto;
+}
+
+.how-to-use-container {
+  max-height: 250px;
+  overflow-y: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.center-section {
+  text-align: center;
+}
+
+.right-section {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 30%;
+  margin: 0 auto;
+}
+
+
+.leaderboard-container {
+  max-height: 250px;
+  overflow-y: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+#leaderboardTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#leaderboardTable thead {
+  position: sticky;
+  top: 0;
+  background-color: #f9f9f9;
+  z-index: 1;
+}
+
+#leaderboardTable tbody tr {
+  height: 50px;
+}
+
+#leaderboardTable th, #leaderboardTable td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+#leaderboardTable th {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.faq-section {
+  background-color: #f4f4f4;  /* Light background for contrast */
+  padding: 20px;
+  margin-top: 10px;  /* Add some space above the FAQ section */
+  border-radius: 8px;  /* Rounded corners for aesthetics */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);  /* Add a subtle shadow */
+}
+
+.faq-section h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #333;
+}
+
+.faq-item {
+  margin-bottom: 20px;
+}
+
+.faq-item h3 {
+  font-size: 18px;
+  color: #4CAF50;  /* A green color matching your theme */
+  margin-bottom: 10px;
+}
+
+.faq-item p {
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;  /* Improve readability */
+}
+
+.flex-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px;
+}
+
+#logWasteSection, #redeemSection {
+  flex: 1;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for the logo container in the header */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  width: 80px; /* Adjust the size as needed */
+  height: 80px;
+  margin-right: 10px; /* Space between logo and text */
+}
+
+.logo-text {
+  font-size: 30px;
+  font-weight: bold;
+  color: #fff; /* Adjust color if needed */
+}
+
+
+/* Footer logo styling */
+.footer-logo img {
+  width: 75px;  /* Adjust the size of the footer logo */
+  height: auto;
+  margin-right: 3px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  font-size: 22px; /* Adjust font size for footer text */
+}
+
+
